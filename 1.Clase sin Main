@@ -1,0 +1,40 @@
+public class Ordenacion {
+    public static int[] insert(int[] array) {
+        int[] ordenado = array.clone();
+        for (int i = 0; i < ordenado.length; i++) {
+            int actual = ordenado[i];
+            int j = i - 1;
+
+            while (j >= 0 && ordenado[j] > actual) {
+                ordenado[j + 1] = ordenado[j];
+                j--;
+            }
+            ordenado[j + 1] = actual;
+        }
+        return ordenado;
+    }
+
+    public static int[] burbuja(int[] array) {
+        int[] ordenado = array.clone();
+        int n = ordenado.length;
+        boolean intercambiado;
+
+        for (int i = 0; i < n; i++) {
+            intercambiado = false;
+            for (int j = 0; j < n - 1; j++) {
+                if (ordenado[j] > ordenado[j + 1]) {
+                    int temp = ordenado[j];
+                    ordenado[j] = ordenado[j + 1];
+                    ordenado[j + 1] = temp;
+                    intercambiado = true;
+                }
+            }
+            if (!intercambiado) break;
+        }
+        return ordenado;
+    }
+
+    public static Object ordenado(int[] array) {
+        return null;
+    }
+}
